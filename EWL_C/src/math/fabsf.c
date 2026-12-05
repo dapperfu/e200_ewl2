@@ -15,6 +15,11 @@
 
 #ifdef __USING_INTRINSIC_FABS__
 
+#if defined(__clang__)
+/* clang has no CodeWarrior __fabs intrinsic; use the compiler builtin */
+#define __fabs(x) __builtin_fabs(x)
+#endif
+
 #define __HAS_FABS	1
 
 extern double fabs(double x)
