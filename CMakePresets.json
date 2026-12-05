@@ -1,0 +1,266 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "llvm-base",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/llvm/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/powerpc-vle-llvm.cmake"
+    },
+    {
+      "name": "e200z1-soft",
+      "displayName": "e200z1, VLE, soft",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z1",
+        "EWL_FLOAT": "soft"
+      }
+    },
+    {
+      "name": "e200z3-soft",
+      "displayName": "e200z3, VLE, soft",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z3",
+        "EWL_FLOAT": "soft"
+      }
+    },
+    {
+      "name": "e200z3-fp",
+      "displayName": "e200z3, VLE, fp",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z3",
+        "EWL_FLOAT": "fp"
+      }
+    },
+    {
+      "name": "e200z3-spe",
+      "displayName": "e200z3, VLE, spe",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z3",
+        "EWL_FLOAT": "spe"
+      }
+    },
+    {
+      "name": "e200z3-fp-spe",
+      "displayName": "e200z3, VLE, fp_spe",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z3",
+        "EWL_FLOAT": "fp_spe"
+      }
+    },
+    {
+      "name": "e200z4-soft",
+      "displayName": "e200z4, VLE, soft",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z4",
+        "EWL_FLOAT": "soft"
+      }
+    },
+    {
+      "name": "e200z4-fp",
+      "displayName": "e200z4, VLE, fp",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z4",
+        "EWL_FLOAT": "fp"
+      }
+    },
+    {
+      "name": "e200z4-spe",
+      "displayName": "e200z4, VLE, spe",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z4",
+        "EWL_FLOAT": "spe"
+      }
+    },
+    {
+      "name": "e200z4-fp-spe",
+      "displayName": "e200z4, VLE, fp_spe",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z4",
+        "EWL_FLOAT": "fp_spe"
+      }
+    },
+    {
+      "name": "e200z4251n3-soft",
+      "displayName": "e200z4251n3, VLE, soft",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z4251n3",
+        "EWL_FLOAT": "soft"
+      }
+    },
+    {
+      "name": "e200z4251n3-fp",
+      "displayName": "e200z4251n3, VLE, fp",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z4251n3",
+        "EWL_FLOAT": "fp"
+      }
+    },
+    {
+      "name": "e200z6-soft",
+      "displayName": "e200z6, VLE, soft",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z6",
+        "EWL_FLOAT": "soft"
+      }
+    },
+    {
+      "name": "e200z6-fp",
+      "displayName": "e200z6, VLE, fp",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z6",
+        "EWL_FLOAT": "fp"
+      }
+    },
+    {
+      "name": "e200z6-spe",
+      "displayName": "e200z6, VLE, spe",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z6",
+        "EWL_FLOAT": "spe"
+      }
+    },
+    {
+      "name": "e200z6-fp-spe",
+      "displayName": "e200z6, VLE, fp_spe",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z6",
+        "EWL_FLOAT": "fp_spe"
+      }
+    },
+    {
+      "name": "e200z7-soft",
+      "displayName": "e200z7, VLE, soft",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z7",
+        "EWL_FLOAT": "soft"
+      }
+    },
+    {
+      "name": "e200z7-fp",
+      "displayName": "e200z7, VLE, fp",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z7",
+        "EWL_FLOAT": "fp"
+      }
+    },
+    {
+      "name": "e200z7-spe",
+      "displayName": "e200z7, VLE, spe",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z7",
+        "EWL_FLOAT": "spe"
+      }
+    },
+    {
+      "name": "e200z7-fp-spe",
+      "displayName": "e200z7, VLE, fp_spe",
+      "inherits": "llvm-base",
+      "cacheVariables": {
+        "EWL_CPU": "e200z7",
+        "EWL_FLOAT": "fp_spe"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "e200z1-soft",
+      "configurePreset": "e200z1-soft"
+    },
+    {
+      "name": "e200z3-soft",
+      "configurePreset": "e200z3-soft"
+    },
+    {
+      "name": "e200z3-fp",
+      "configurePreset": "e200z3-fp"
+    },
+    {
+      "name": "e200z3-spe",
+      "configurePreset": "e200z3-spe"
+    },
+    {
+      "name": "e200z3-fp-spe",
+      "configurePreset": "e200z3-fp-spe"
+    },
+    {
+      "name": "e200z4-soft",
+      "configurePreset": "e200z4-soft"
+    },
+    {
+      "name": "e200z4-fp",
+      "configurePreset": "e200z4-fp"
+    },
+    {
+      "name": "e200z4-spe",
+      "configurePreset": "e200z4-spe"
+    },
+    {
+      "name": "e200z4-fp-spe",
+      "configurePreset": "e200z4-fp-spe"
+    },
+    {
+      "name": "e200z4251n3-soft",
+      "configurePreset": "e200z4251n3-soft"
+    },
+    {
+      "name": "e200z4251n3-fp",
+      "configurePreset": "e200z4251n3-fp"
+    },
+    {
+      "name": "e200z6-soft",
+      "configurePreset": "e200z6-soft"
+    },
+    {
+      "name": "e200z6-fp",
+      "configurePreset": "e200z6-fp"
+    },
+    {
+      "name": "e200z6-spe",
+      "configurePreset": "e200z6-spe"
+    },
+    {
+      "name": "e200z6-fp-spe",
+      "configurePreset": "e200z6-fp-spe"
+    },
+    {
+      "name": "e200z7-soft",
+      "configurePreset": "e200z7-soft"
+    },
+    {
+      "name": "e200z7-fp",
+      "configurePreset": "e200z7-fp"
+    },
+    {
+      "name": "e200z7-spe",
+      "configurePreset": "e200z7-spe"
+    },
+    {
+      "name": "e200z7-fp-spe",
+      "configurePreset": "e200z7-fp-spe"
+    }
+  ]
+}
