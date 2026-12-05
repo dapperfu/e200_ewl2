@@ -92,5 +92,75 @@ lint:
 		--error-exitcode=1 --inline-suppr --quiet \
 		-I EWL_C/include -I EWL_Runtime/include $(C_SOURCES)
 
+#
+# Debian package.
+#
+#   make deb        build the LLVM libraries, then build
+#                   build/deb/e200-ewl2_<version>_all.deb
+#   make deb-clean  remove build/deb
+#
+# The package installs under DEB_PREFIX (default /opt/nxp/e200_ewl2), next to
+# the powerpc-vle-llvm toolchain, and keeps the layout of this tree:
+#
+#   EWL_C/include  EWL_C++/include  EWL_Runtime/include   headers
+#   lib_llvm/<core>/<float dir>/                           clang-built archives
+#   lib/                                                   GCC archives and
+#                                                          specs (when present)
+#   EWL_ReleaseNotes/                                      release notes
+#
+# The version is the EWL release (DEB_EWL_VERSION) followed by the date and
+# hash of the packaged commit; ".dirty" is appended when tracked files have
+# uncommitted changes. Override DEB_VERSION to set it outright.
+#
+
+DPKG_DEB ?= dpkg-deb
+
+DEB_NAME        ?= e200-ewl2
+DEB_PREFIX      ?= /opt/nxp/e200_ewl2
+DEB_EWL_VERSION ?= 15.1
+DEB_MAINTAINER  ?= $(shell whoami) <$(shell whoami)@$(shell hostname)>
+DEB_OUT         ?= build/deb
+
+DEB_GIT_DATE  = $(shell git log -1 --format=%cd --date=format:%Y%m%d)
+DEB_GIT_HASH  = $(shell git rev-parse --short=12 HEAD)
+DEB_GIT_DIRTY = $(shell git diff --quiet HEAD || echo .dirty)
+DEB_VERSION  ?= $(DEB_EWL_VERSION)+git$(DEB_GIT_DATE).$(DEB_GIT_HASH)$(DEB_GIT_DIRTY)
+
+DEB_STAGE = $(DEB_OUT)/$(DEB_NAME)
+DEB_ROOT  = $(DEB_STAGE)$(DEB_PREFIX)
+DEB_FILE  = $(DEB_OUT)/$(DEB_NAME)_$(DEB_VERSION)_all.deb
+
+deb: llvm
+	rm -fr $(DEB_STAGE)
+	mkdir -p $(DEB_STAGE)/DEBIAN $(DEB_ROOT)/EWL_C $(DEB_ROOT)/EWL_C++ \
+		$(DEB_ROOT)/EWL_Runtime
+	cp -R EWL_C/include $(DEB_ROOT)/EWL_C/
+	cp -R EWL_C++/include $(DEB_ROOT)/EWL_C++/
+	cp -R EWL_Runtime/include $(DEB_ROOT)/EWL_Runtime/
+	cp -R lib_llvm EWL_ReleaseNotes $(DEB_ROOT)/
+	if [ -d lib ]; then cp -R lib $(DEB_ROOT)/; fi
+	if [ -f Build_Tag.txt ]; then cp Build_Tag.txt $(DEB_ROOT)/; fi
+	chmod -R u=rwX,go=rX $(DEB_STAGE)
+	{ \
+	echo 'Package: $(DEB_NAME)'; \
+	echo 'Version: $(DEB_VERSION)'; \
+	echo 'Architecture: all'; \
+	echo 'Section: devel'; \
+	echo 'Priority: optional'; \
+	echo 'Maintainer: $(DEB_MAINTAINER)'; \
+	echo "Installed-Size: $$(du -sk $(DEB_STAGE)/opt | cut -f1)"; \
+	echo 'Recommends: powerpc-vle-llvm'; \
+	echo 'Description: EWL C, C++ and runtime libraries for PowerPC e200 cores'; \
+	echo ' Headers and static libraries of the Embedded Warrior Library'; \
+	echo ' (EWL $(DEB_EWL_VERSION)) for bare-metal NXP e200 cores, built with the'; \
+	echo ' powerpc-vle-llvm toolchain. Installed in $(DEB_PREFIX);'; \
+	echo ' the clang-built archives are in $(DEB_PREFIX)/lib_llvm.'; \
+	} > $(DEB_STAGE)/DEBIAN/control
+	SOURCE_DATE_EPOCH=$$(git log -1 --format=%ct) \
+		$(DPKG_DEB) --root-owner-group --build $(DEB_STAGE) $(DEB_FILE)
+
+deb-clean:
+	rm -fr $(DEB_OUT)
+
 .PHONY: all c cpp rt cleanobj clean doc llvm llvm-list llvm-clean \
-	$(LLVM_TARGETS) format format-fix lint
+	$(LLVM_TARGETS) format format-fix lint deb deb-clean
