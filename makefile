@@ -99,8 +99,8 @@ lint:
 #                   build/deb/e200-ewl2_<version>_all.deb
 #   make deb-clean  remove build/deb
 #
-# The package installs under DEB_PREFIX (default /opt/nxp/e200_ewl2), next to
-# the powerpc-vle-llvm toolchain, and keeps the layout of this tree:
+# The package installs under DEB_PREFIX (default /opt/e200-toolchain/e200_ewl2)
+# and keeps the layout of this tree:
 #
 #   EWL_C/include  EWL_C++/include  EWL_Runtime/include   headers
 #   lib_llvm/<core>/<float dir>/                           clang-built archives
@@ -116,7 +116,7 @@ lint:
 DPKG_DEB ?= dpkg-deb
 
 DEB_NAME        ?= e200-ewl2
-DEB_PREFIX      ?= /opt/nxp/e200_ewl2
+DEB_PREFIX      ?= /opt/e200-toolchain/e200_ewl2
 DEB_EWL_VERSION ?= 15.1
 DEB_MAINTAINER  ?= $(shell whoami) <$(shell whoami)@$(shell hostname)>
 DEB_OUT         ?= build/deb
