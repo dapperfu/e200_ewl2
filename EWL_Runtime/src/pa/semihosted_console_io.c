@@ -21,10 +21,14 @@ void sys_writec(register void *cp)
   int value;
 
 #ifdef __VLE__
+#if defined(__clang__)
+  value = __semihost_sc(Semihosting_Write, (unsigned long)(((semihost_readwrite_parms *)cp)->handle), (unsigned long)(((semihost_readwrite_parms *)cp)->data), (unsigned long)(((semihost_readwrite_parms *)cp)->count));
+#else
   __asm volatile ("se_li 0, %1; se_mr 3, %2; se_mr 4, %3; se_mr 5, %4; se_sc; se_mr %0, 0"
       :"=kregs" (value)
       :"i" (Semihosting_Write), "kregs"(((semihost_readwrite_parms *)cp)->handle), "kregs"(((semihost_readwrite_parms *)cp)->data), "kregs"(((semihost_readwrite_parms *)cp)->count)
       :"r0", "r3", "r4", "r5");
+#endif
 #endif  
 }
 
@@ -43,10 +47,14 @@ void sys_write0(register void *str)
   // r5 = number of bytes (nbyte) to write
   int value;
 #ifdef __VLE__
+#if defined(__clang__)
+  value = __semihost_sc(Semihosting_Write, (unsigned long)(((semihost_readwrite_parms *)str)->handle), (unsigned long)(((semihost_readwrite_parms *)str)->data), (unsigned long)(((semihost_readwrite_parms *)str)->count));
+#else
   __asm volatile ("se_li 0, %1; se_mr 3, %2; se_mr 4, %3; se_mr 5, %4; se_sc; se_mr %0, 0"
       :"=kregs" (value)
       :"i" (Semihosting_Write), "kregs"(((semihost_readwrite_parms *)str)->handle), "kregs"(((semihost_readwrite_parms *)str)->data), "kregs"(((semihost_readwrite_parms *)str)->count)
       :"r0", "r3", "r4", "r5");
+#endif
 #endif
 }
 
@@ -70,10 +78,14 @@ int sys_readc(void)
   block[1] = 0;
   block[2] = 0;
 #ifdef __VLE__
+#if defined(__clang__)
+  value = __semihost_sc(Semihosting_Read, (unsigned long)(block[0]), (unsigned long)(block[1]), (unsigned long)(block[2]));
+#else
   __asm volatile ("se_li 0, %1; se_mr 3, %2; se_mr 4, %3; se_mr 5, %4; se_sc; se_mr %0, 0"
       :"=kregs" (value)
       :"i" (Semihosting_Read), "kregs"(block[0]), "kregs"(block[1]), "kregs"(block[2])
       :"r0", "r3", "r4", "r5");
+#endif
 #endif
   return value; 
 }
@@ -90,8 +102,12 @@ void sys_exit(int status)
   // r0 = 1 (OsExit)
   // r3 = status
 #ifdef __VLE__
+#if defined(__clang__)
+  (void)__semihost_sc(Semihosting_Exit, (unsigned long)(status), 0UL, 0UL);
+#else
   __asm volatile ("se_li 0, %0; se_mr 3, %1"::"i"(Semihosting_Exit), "kregs"(status):"r0", "r3");
   __asm volatile ("se_sc");
+#endif
 #endif
 }
 

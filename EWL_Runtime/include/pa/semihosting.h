@@ -12,6 +12,30 @@
 
 #define SEMIHOST_CMDLINE_MAX 256
 
+#if defined(__clang__) && defined(__VLE__)
+/*
+ * clang has no GCC "kregs" operand constraint, so the semihosting system
+ * call pins its operands with register variables instead of "se_mr" moves:
+ * r0 = service code, r3..r5 = arguments, result returned in r0.
+ */
+static __inline__ int __semihost_sc(int code, unsigned long arg3,
+                                    unsigned long arg4, unsigned long arg5)
+    __attribute__((always_inline));
+static __inline__ int __semihost_sc(int code, unsigned long arg3,
+                                    unsigned long arg4, unsigned long arg5)
+{
+  register unsigned long reg0 __asm__("r0") = (unsigned long)code;
+  register unsigned long reg3 __asm__("r3") = arg3;
+  register unsigned long reg4 __asm__("r4") = arg4;
+  register unsigned long reg5 __asm__("r5") = arg5;
+
+  __asm__ volatile ("se_sc"
+      : "+r"(reg0), "+r"(reg3), "+r"(reg4), "+r"(reg5));
+
+  return (int)reg0;
+}
+#endif
+
 // Struct for fopen passed in r1 to debug agent
 typedef struct {
 	char * name;			// pointer to filename, null terminated

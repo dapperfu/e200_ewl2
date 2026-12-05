@@ -96,10 +96,14 @@ int sys_open(register void *op)
   int value = -1;
 
 #ifdef __VLE__
+#if defined(__clang__)
+  value = __semihost_sc(Semihosting_Open, (unsigned long)(((semihost_open_parms *)op)->name), (unsigned long)(((semihost_open_parms *)op)->semihost_mode), (unsigned long)(((semihost_open_parms *)op)->name_len));
+#else
   __asm volatile ("se_li 0, %1; se_mr 3, %2; se_mr 4, %3; se_mr 5, %4; se_sc; se_mr %0, 0"
       :"=kregs" (value)
       :"i" (Semihosting_Open), "kregs"(((semihost_open_parms *)op)->name), "kregs"(((semihost_open_parms *)op)->semihost_mode), "kregs"(((semihost_open_parms *)op)->name_len)
       :"r0", "r3", "r4", "r5");
+#endif
 #endif
   
   return value;
@@ -197,10 +201,14 @@ int sys_close(register unsigned long *fh)
   block[0] = (int) fh;
 
 #ifdef __VLE__
+#if defined(__clang__)
+  value = __semihost_sc(Semihosting_Close, (unsigned long)(block[0]), 0UL, 0UL);
+#else
   __asm volatile ("se_li 0, %1; se_mr 3, %2; se_sc; se_mr %0, 0"
       :"=kregs" (value)
       :"i" (Semihosting_Close), "kregs"(block[0])
       :"r0", "r3");
+#endif
 #endif
 
   return value;
@@ -295,10 +303,14 @@ int sys_write(register void * wp)
   semihost_readwrite_parms * block = wp;  
 
 #ifdef __VLE__
+#if defined(__clang__)
+  value = __semihost_sc(Semihosting_Write, (unsigned long)(block->handle), (unsigned long)(block->data), (unsigned long)(block->count));
+#else
   __asm volatile ("se_li 0, %1; se_mr 3, %2; se_mr 4, %3; se_mr 5, %4; se_sc; se_mr %0, 0"
       :"=kregs" (value)
       :"i" (Semihosting_Write), "kregs"(block->handle), "kregs"(block->data), "kregs"(block->count)
       :"r0", "r3", "r4", "r5");
+#endif
 #endif
   
   return value;
@@ -357,10 +369,14 @@ int sys_read(register void * rp)
   int value = -1;
 
 #ifdef __VLE__
+#if defined(__clang__)
+  value = __semihost_sc(Semihosting_Read, (unsigned long)(((semihost_readwrite_parms *)rp)->handle), (unsigned long)(((semihost_readwrite_parms *)rp)->data), (unsigned long)(((semihost_readwrite_parms *)rp)->count));
+#else
   __asm volatile ("se_li 0, %1; se_mr 3, %2; se_mr 4, %3; se_mr 5, %4; se_sc; se_mr %0, 0"
       :"=kregs" (value)
       :"i" (Semihosting_Read), "kregs"(((semihost_readwrite_parms *)rp)->handle), "kregs"(((semihost_readwrite_parms *)rp)->data), "kregs"(((semihost_readwrite_parms *)rp)->count)
       :"r0", "r3", "r4", "r5");
+#endif
 #endif
   
   return value;
