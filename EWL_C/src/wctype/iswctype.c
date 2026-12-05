@@ -16,8 +16,8 @@
 
 #include <ewl_misra_types.h>
 
-#include <wchar.h>
 #include <wctype.h>
+#include <wchar.h>
 
 int_t _EWL_CDECL iswctype(wint_t wc, wctype_t desc) {
   uint16_t res = 0u;

@@ -19,11 +19,11 @@ _MISRA_EXCEPTION_RULE_19_6()
 _MISRA_RESTORE()
 #define __STDC_WANT_LIB_EXT1__ 1
 
-#include <critical_regions.h>
 #include <ewl_misra_types.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <wchar.h>
+#include <critical_regions.h>
 
 int_t _EWL_CDECL vscanf(const char_t *_EWL_RESTRICT format, va_list arg) {
   int_t retval;

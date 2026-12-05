@@ -5,14 +5,14 @@
  * $Revision: 1.1 $
  */
 
-#include <abort_exit.h>
 #include <ansi_parms.h>
+#include <abort_exit.h>
 #include <critical_regions.h>
-#include <ewl_thread_local_data.h>
 #include <misc_io.h>
-#include <setjmp.h>
 #include <signal.h>
+#include <setjmp.h>
 #include <stdlib.h>
+#include <ewl_thread_local_data.h>
 
 #include <ewl_misra_types.h>
 

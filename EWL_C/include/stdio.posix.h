@@ -10,8 +10,8 @@
 
 #include <eof.h>
 #include <file_struc.h>
-#include <null.h>
 #include <size_t.h>
+#include <null.h>
 #include <stdio_api.h>
 #include <va_list.h>
 

@@ -10,9 +10,9 @@
 
 #if _EWL_FLOATING_POINT && _EWL_USES_SUN_SP_MATH_LIB
 
-#include <errno.h>
-#include <fenv.h>
 #include <math.h>
+#include <fenv.h>
+#include <errno.h>
 
 _EWL_IMP_EXP_C f32_t _EWL_MATH_CDECL tgammaf(f32_t x) {
   f32_t coefs[] = {

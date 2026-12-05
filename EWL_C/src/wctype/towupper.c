@@ -20,8 +20,8 @@
 #undef _EWL_USE_INLINE
 #endif
 
-#include <wchar.h>
 #include <wctype.h>
+#include <wchar.h>
 
 wint_t _EWL_CDECL _EWL_CANT_THROW towupper(wint_t c) {
   wint_t res = c;

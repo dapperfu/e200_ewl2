@@ -16,9 +16,9 @@
 
 #include <ansi_parms.h>
 
+#include <file_io.h>
 #include <ansi_files.h>
 #include <critical_regions.h>
-#include <file_io.h>
 
 #if _EWL_OS_DISK_FILE_SUPPORT
 #include <stdlib.h>

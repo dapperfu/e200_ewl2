@@ -33,16 +33,16 @@ _MISRA_RESTORE()
 
 #if _EWL_WIDE_CHAR
 
-#include <errno.h>
 #include <ewl_misra_types.h>
+#include <errno.h>
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
 
-#include <ewl_thread_local_data.h>
 #include <locale_api.h>
 #include <mbstring.h>
+#include <ewl_thread_local_data.h>
 
 MISRA_ALLOW_POINTER_CASTS()
 

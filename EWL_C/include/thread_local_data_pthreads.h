@@ -11,10 +11,10 @@
 #include <ansi_parms.h>
 
 #if _EWL_PTHREADS && _EWL_LOCALDATA_AVAILABLE
-#include <clocale>
-#include <cstdio>
 #include <cstdlib>
+#include <cstdio>
 #include <ctime>
+#include <clocale>
 #include <locale_api.h>
 
 #pragma options align = native

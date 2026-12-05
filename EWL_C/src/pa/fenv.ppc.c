@@ -44,8 +44,8 @@
 
 #if _EWL_FLOATING_POINT
 
-#include <ewl_misra_types.h>
 #include <fenv.h>
+#include <ewl_misra_types.h>
 
 /*lint -e529, -e530 arguments and locals are often build dependent, turn off
  * usage warnings */

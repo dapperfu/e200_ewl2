@@ -11,11 +11,11 @@
 
 #if _EWL_FLOATING_POINT && _EWL_USES_SUN_DP_MATH_LIB
 
-#include <errno.h>
-#include <fenv.h>
-#include <float.h>
-#include <limits.h>
 #include <math.h>
+#include <float.h>
+#include <fenv.h>
+#include <errno.h>
+#include <limits.h>
 
 _EWL_IMP_EXP_C f64_t _EWL_MATH_CDECL remquo(f64_t x, f64_t y, int_t *quo) {
   f64_t result;

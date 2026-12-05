@@ -22,9 +22,9 @@ _MISRA_RESTORE()
 #define __STDC_WANT_LIB_EXT1__ 1
 
 #include <ewl_misra_types.h>
-#include <ewl_thread_local_data.h>
-#include <locale_api.h>
 #include <string.h>
+#include <locale_api.h>
+#include <ewl_thread_local_data.h>
 
 MISRA_ALLOW_POINTER_CASTS()
 

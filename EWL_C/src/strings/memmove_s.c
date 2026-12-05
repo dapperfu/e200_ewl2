@@ -20,11 +20,11 @@ _MISRA_EXCEPTION_RULE_19_6()
 _MISRA_RESTORE()
 #define __STDC_WANT_LIB_EXT1__ 1
 
-#include <errno.h>
 #include <ewl_misra_types.h>
-#include <mem_funcs.h>
+#include <errno.h>
 #include <stdlib.h>
 #include <string.h>
+#include <mem_funcs.h>
 
 errno_t(memmove_s)(void *dst, rsize_t dst_max, const void *src, rsize_t n) {
   if (((dst == NULL) || (src == NULL)) ||

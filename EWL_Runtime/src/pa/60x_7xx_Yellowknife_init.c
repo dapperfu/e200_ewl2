@@ -51,9 +51,9 @@
 //
 //;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+#include "yellowknife.h"
 #include "dstypes.h"
 #include "ppc_reg.h"
-#include "yellowknife.h"
 
 #pragma section code_type ".init"
 

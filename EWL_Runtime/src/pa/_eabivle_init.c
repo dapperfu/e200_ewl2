@@ -3,8 +3,8 @@
  *
  */
 
-#include <NMWException.h>
 #include <ansi_parms.h>
+#include <NMWException.h>
 
 DestructorChain *__global_destructor_chain = 0;
 

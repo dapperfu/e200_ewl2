@@ -17,10 +17,10 @@
 #include <file_struc.h>
 #endif /* _EWL_WIDE_CHAR */
 
-#include <eof.h>
-#include <file_struc.h>
 #include <null.h>
+#include <eof.h>
 #include <stdarg.h>
+#include <file_struc.h>
 
 _EWL_BEGIN_NAMESPACE_STD
 _EWL_BEGIN_EXTERN_C

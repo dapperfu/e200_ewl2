@@ -26,12 +26,12 @@
 #include <stdlib.h>
 #include <string.h>
 MISRA_EXCEPTION_RULE_20_9()
-#include <ewl_thread_local_data.h>
-#include <locale_api.h>
 #include <stdio.h>
 #include <time.h>
-#include <time_api.h>
 #include <wchar.h>
+#include <locale_api.h>
+#include <ewl_thread_local_data.h>
+#include <time_api.h>
 
 MISRA_EXCEPTION_RULE_16_1()
 static uint_t _EWL_CDECL wemit(wchar_t *str, size_t size, size_t *max_size,

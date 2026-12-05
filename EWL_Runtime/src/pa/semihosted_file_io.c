@@ -1,7 +1,7 @@
 #include "console_io.h"
 #include "semihosting.h"
-#include <fcntl.h>
 #include <string.h>
+#include <fcntl.h>
 
 /* The _temp_file_info struct contains enough information to identify a
  * temporary file */

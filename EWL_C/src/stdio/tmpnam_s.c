@@ -13,12 +13,12 @@
 
 #include <ansi_parms.h>
 
-#include <critical_regions.h>
-#include <errno.h>
 #include <file_io.h>
+#include <errno.h>
+#include <critical_regions.h>
 #if _EWL_OS_DISK_FILE_SUPPORT
-#include <stdlib.h>
 #include <string.h>
+#include <stdlib.h>
 #endif /* _EWL_OS_DISK_FILE_SUPPORT */
 
 #include <ewl_misra_types.h>

@@ -19,8 +19,8 @@
 
 #if _EWL_OS_DISK_FILE_SUPPORT
 #include <abort_exit.h>
-#include <ansi_files.h>
 #include <string.h>
+#include <ansi_files.h>
 #endif
 
 #include <ewl_misra_types.h>

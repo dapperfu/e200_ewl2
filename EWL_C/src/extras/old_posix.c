@@ -8,13 +8,13 @@
 #include <ansi_parms.h>
 #include <extras/fcntl.h>
 #include <extras/sys/stat.h>
-#include <extras/sys/utsname.h>
+#include <stdio.h>
 #include <extras/unistd.h>
-#include <extras/unistd_api.h>
 #include <extras/unix.h>
 #include <extras/utime.h>
+#include <extras/sys/utsname.h>
+#include <extras/unistd_api.h>
 #include <stdarg.h>
-#include <stdio.h>
 #include <stdio.posix.h> /* need this for fileno */
 
 _EWL_BEGIN_EXTERN_C

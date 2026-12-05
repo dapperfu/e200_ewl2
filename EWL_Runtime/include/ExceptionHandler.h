@@ -9,8 +9,8 @@
 #define __EXCEPTIONHANDLER_H__
 
 #include "CompressedNumbers.h"
-#include "ExceptionHandlerTS.h"
 #include "ExceptionTables.h"
+#include "ExceptionHandlerTS.h"
 
 /*
  *	ThrowContext

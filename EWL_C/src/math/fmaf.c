@@ -13,8 +13,8 @@
 
 #if !__has_intrinsic(__builtin_fmaf)
 
-#include <float.h>
 #include <math.h>
+#include <float.h>
 
 _EWL_IMP_EXP_C f32_t _EWL_MATH_CDECL fmaf(f32_t x, f32_t y, f32_t z) {
   /* range error may occur - not specified */

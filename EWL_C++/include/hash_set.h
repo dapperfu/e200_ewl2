@@ -17,8 +17,8 @@
 #ifndef _HASH_SET_H
 #define _HASH_SET_H
 
-#include <hash_fun.h>
 #include <hash_set>
+#include <hash_fun.h>
 
 #ifndef _EWL_NO_CPP_NAMESPACE
 using CodeWarrior::hash_multiset;

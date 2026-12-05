@@ -11,12 +11,12 @@
     _EWL_USES_SUN_DP_MATH_LIB && _EWL_LONGLONG
 
 #include <ewl_misra_types.h>
-#include <fdlibm.h>
-#include <fenv.h>
-#include <float.h>
-#include <limits.h>
 #include <math.h>
+#include <float.h>
+#include <fenv.h>
 #include <string.h>
+#include <limits.h>
+#include <fdlibm.h>
 
 _EWL_IMP_EXP_C f64_t _EWL_MATH_CDECL fma(f64_t x, f64_t y, f64_t z) {
   /* range error may occur - not specified */

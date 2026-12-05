@@ -25,17 +25,17 @@
 
 #include <ctype.h>
 #include <errno.h>
-#include <ewl_misra_types.h>
 #include <limits.h>
+#include <ewl_misra_types.h>
 MISRA_EXCEPTION_RULE_20_9()
-#include <inttypes.h>
 #include <stdio.h>
-#include <stdio_api.h>
 #include <stdlib.h>
 #include <string.h>
+#include <inttypes.h>
 #include <wchar.h>
-#include <wcstoul_api.h>
 #include <wctype.h>
+#include <wcstoul_api.h>
+#include <stdio_api.h>
 
 #if (_EWL_LONGLONG && _EWL_C99)
 uint64_t _EWL_CDECL wcstoull(const wchar_t *_EWL_RESTRICT str,

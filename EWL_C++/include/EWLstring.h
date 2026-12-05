@@ -14,11 +14,11 @@
 // and <stdexcept> processes <string>.  By making <stdexcept> depend on
 // _EWLstring instead of <string>, the cycle is broken.
 
-#include <cstring>
-#include <ewl_smart_pointers>
 #include <ewlconfig>
 #include <memory>
+#include <ewl_smart_pointers>
 #include <stringfwd>
+#include <cstring>
 
 #ifdef __CWCC__
 #pragma options align = native

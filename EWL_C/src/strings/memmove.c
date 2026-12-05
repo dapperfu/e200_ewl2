@@ -21,8 +21,8 @@ _MISRA_RESTORE()
 #define __STDC_WANT_LIB_EXT1__ 1
 
 #include <ewl_misra_types.h>
-#include <mem_funcs.h>
 #include <string.h>
+#include <mem_funcs.h>
 
 #if !_EMBEDDED_WARRIOR_MEMFUNCS
 

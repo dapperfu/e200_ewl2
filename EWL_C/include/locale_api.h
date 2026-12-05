@@ -9,8 +9,8 @@
 #define _EWL_LOCALE_API_H
 
 #include <ansi_parms.h>
-#include <size_t.h>
 #include <wchar_t.h>
+#include <size_t.h>
 
 #define _EWL_LOCALE_NONE 0
 #define _EWL_LOCALE_C 1

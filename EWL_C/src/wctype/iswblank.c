@@ -20,8 +20,8 @@
 #undef _EWL_USE_INLINE
 #endif
 
-#include <wchar.h>
 #include <wctype.h>
+#include <wchar.h>
 
 int_t _EWL_CDECL _EWL_CANT_THROW iswblank(wint_t c) {
   int_t res = 0;

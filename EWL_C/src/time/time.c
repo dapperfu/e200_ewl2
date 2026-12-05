@@ -35,8 +35,8 @@ _MISRA_EXCEPTION_RULE_19_6()
 _MISRA_RESTORE()
 #define __STDC_WANT_LIB_EXT1__ 1
 
-#include <errno.h>
 #include <ewl_misra_types.h>
+#include <errno.h>
 #include <limits.h>
 #include <stdarg.h>
 #include <stdlib.h>
@@ -46,9 +46,9 @@ MISRA_EXCEPTION_RULE_20_9()
 #include <time.h>
 
 #include <arith.h>
-#include <ewl_thread_local_data.h>
 #include <locale_api.h>
 #include <time_api.h>
+#include <ewl_thread_local_data.h>
 
 #define seconds_per_minute (60uL)
 #define seconds_per_hour (60uL * seconds_per_minute)

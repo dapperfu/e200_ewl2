@@ -89,8 +89,8 @@ environment passes argc, argv, and envp
 #define USE_FAR_ADDRESSING_TO_TEXT_SECTION
 
 #include <__mem.h>
-#include <__ppc_eabi_init.h>   /* board- and user-level initialization */
 #include <__ppc_eabi_linker.h> /* linker-generated symbol declarations */
+#include <__ppc_eabi_init.h>   /* board- and user-level initialization */
 #if __GNUC__
 #define SECTION_INIT __attribute__((section(".init")))
 #define __option(x) x

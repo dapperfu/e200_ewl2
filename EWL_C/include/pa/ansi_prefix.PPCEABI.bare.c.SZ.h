@@ -12,8 +12,8 @@
 #ifndef __ansi_prefix_PPCEABI_bare_c__
 #define __ansi_prefix_PPCEABI_bare_c__
 
-#include "ansi_prefix.PA_EABI.bare.SZ.h"
 #include "prefix.compressed.h"
+#include "ansi_prefix.PA_EABI.bare.SZ.h"
 
 #endif /* __ansi_prefix_PPCEABI_bare_c__ */
 

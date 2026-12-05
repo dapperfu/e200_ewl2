@@ -21,12 +21,12 @@
 
 #include <ewl_misra_types.h>
 MISRA_EXCEPTION_RULE_20_9()
-#include <ansi_files.h>
-#include <critical_regions.h>
-#include <limits.h>
 #include <stdio.h>
+#include <limits.h>
 #include <stdlib.h>
+#include <ansi_files.h>
 #include <wchar.h>
+#include <critical_regions.h>
 
 wchar_t _EWL_CDECL __ungetwc(wchar_t c, FILE *_file) {
   MISRA_EXCEPTION_RULE_11_4()

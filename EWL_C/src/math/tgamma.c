@@ -10,9 +10,9 @@
 
 #if _EWL_FLOATING_POINT && _EWL_USES_SUN_DP_MATH_LIB
 
-#include <errno.h>
-#include <fenv.h>
 #include <math.h>
+#include <fenv.h>
+#include <errno.h>
 
 _EWL_IMP_EXP_C f64_t _EWL_MATH_CDECL tgamma(f64_t x) {
   f64_t coefs[] = {

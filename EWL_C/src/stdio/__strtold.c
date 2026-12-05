@@ -110,13 +110,13 @@
 #include <ansi_fp.h>
 #include <ctype.h>
 #include <errno.h>
+#include <math.h>
 #include <lconv.h>
 #include <limits.h>
 #include <locale.h>
-#include <math.h>
-#include <stdio_api.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio_api.h>
 #include <strtold_api.h>
 
 /*

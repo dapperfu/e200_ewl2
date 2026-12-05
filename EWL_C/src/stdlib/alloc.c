@@ -5,8 +5,8 @@
  * $Revision: 1.1.2.3 $
  */
 
-#include <ewl_misra_types.h>
 #include <stdlib.h>
+#include <ewl_misra_types.h>
 
 MISRA_QUIET_UNUSED_MACRO()
 #define MAX_OV ((sizeof(size_t) >= 4) ? 65535 : 255)
@@ -139,8 +139,8 @@ _MISRA_RESTORE()
 #endif
 
 #if defined(_REENTRANT) && _REENTRANT
-#include <context_local_data.h>
 #include <critical_regions.h>
+#include <context_local_data.h>
 #endif
 
 #define MAX_M_BUFF (size_t)0x7fffffff
@@ -752,9 +752,9 @@ int _EWL_CDECL _EWL_ALLOCATE_EXPAND(void *ptr, size_t min_size,
  *pool
  */
 
+#include <ansi_parms.h>
 #include "critical_regions.h"
 #include "pool_alloc.h"
-#include <ansi_parms.h>
 MISRA_ALLOW_POINTER_CASTS()
 
 /* sanity check */
@@ -1748,10 +1748,10 @@ void _EWL_CDECL __display_heap(void) {
  *pool
  */
 
-#include <critical_regions.h>
-#include <limits.h>
 #include <pool_alloc.h>
+#include <critical_regions.h>
 #include <string.h>
+#include <limits.h>
 MISRA_ALLOW_POINTER_CASTS()
 
 /* sanity checks */

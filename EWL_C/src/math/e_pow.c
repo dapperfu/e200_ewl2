@@ -1,5 +1,5 @@
-#include <fenv.h>
 #include <math.h>
+#include <fenv.h>
 /* @(#)e_pow.c 1.2 95/01/04 */
 /* $Id: e_pow.c,v 1.1 2012/06/01 15:48:40 b11883 Exp $ */
 /*

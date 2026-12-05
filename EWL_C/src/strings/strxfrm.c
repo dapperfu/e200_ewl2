@@ -27,11 +27,11 @@ _MISRA_RESTORE()
 #if !(defined(_EMBEDDED_WARRIOR_HAS_NO_LOCALE) &&                              \
       _EMBEDDED_WARRIOR_HAS_NO_LOCALE)
 #include <errno.h>
-#include <ewl_thread_local_data.h>
 #include <limits.h>
 #include <locale.h>
 #include <locale_api.h>
 #include <stdlib.h>
+#include <ewl_thread_local_data.h>
 #endif
 
 MISRA_ALLOW_POINTER_CASTS()

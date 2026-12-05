@@ -17,8 +17,8 @@
  *the assumption that RAND_MAX == 32767.
  */
 
-#include <ewl_thread_local_data.h>
 #include <stdlib.h>
+#include <ewl_thread_local_data.h>
 
 #include <ewl_misra_types.h>
 

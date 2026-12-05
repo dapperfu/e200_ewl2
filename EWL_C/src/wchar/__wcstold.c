@@ -112,12 +112,12 @@
 #include <float.h>
 #include <lconv.h>
 #include <limits.h>
-#include <stdio_api.h>
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
-#include <wcstold_api.h>
 #include <wctype.h>
+#include <stdio_api.h>
+#include <wcstold_api.h>
 
 MISRA_ALLOW_POINTER_CASTS()
 

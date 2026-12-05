@@ -11,11 +11,11 @@
 
 #if _EWL_FLOATING_POINT && _EWL_USES_SUN_DP_MATH_LIB && _EWL_LONGLONG
 
-#include <errno.h>
-#include <fenv.h>
-#include <float.h>
-#include <limits.h>
 #include <math.h>
+#include <float.h>
+#include <fenv.h>
+#include <errno.h>
+#include <limits.h>
 
 _EWL_IMP_EXP_C int64_t _EWL_MATH_CDECL llround(f64_t num) {
   int64_t result = 0LL;

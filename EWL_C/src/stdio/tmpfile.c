@@ -13,10 +13,10 @@
 
 #include <ansi_parms.h>
 
+#include <misc_io.h>
+#include <file_io.h>
 #include <ansi_files.h>
 #include <critical_regions.h>
-#include <file_io.h>
-#include <misc_io.h>
 
 #include <ewl_misra_types.h>
 

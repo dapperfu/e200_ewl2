@@ -24,11 +24,11 @@ _MISRA_RESTORE()
 #if _EWL_WIDE_CHAR
 #if _EWL_C99
 
-#include <critical_regions.h>
 #include <ewl_misra_types.h>
+#include <critical_regions.h>
+#include <wctype.h>
 #include <stdarg.h>
 #include <stddef.h>
-#include <wctype.h>
 MISRA_EXCEPTION_RULE_20_9()
 #include <stdio.h>
 #include <stdlib.h>

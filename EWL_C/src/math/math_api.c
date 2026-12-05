@@ -8,12 +8,12 @@
 #include <ansi_parms.h>
 
 #include <ewl_misra_types.h>
-#include <fdlibm.h>
-#include <fenv.h>
 #include <float.h>
-#include <limits.h>
 #include <math.h>
+#include <fenv.h>
 #include <string.h>
+#include <limits.h>
+#include <fdlibm.h>
 
 #if !__has_intrinsic(__builtin___count_bits32)
 uint32_t _EWL_MATH_CDECL __ewl_generic_count_bits32(uint32_t x) {

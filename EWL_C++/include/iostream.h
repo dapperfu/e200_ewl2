@@ -8,11 +8,11 @@
 #ifndef _IOSTREAM_H
 #define _IOSTREAM_H
 
-#include <ios.h>
 #include <iostream>
-#include <istream.h>
 #include <ostream.h>
+#include <istream.h>
 #include <streambuf.h>
+#include <ios.h>
 
 #ifndef _EWL_NO_CPP_NAMESPACE
 #ifndef _EWL_NO_IO

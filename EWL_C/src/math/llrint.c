@@ -11,10 +11,10 @@
 
 #if _EWL_FLOATING_POINT && _EWL_USES_SUN_DP_MATH_LIB && _EWL_LONGLONG
 
+#include <math.h>
+#include <limits.h>
 #include <errno.h>
 #include <fenv.h>
-#include <limits.h>
-#include <math.h>
 
 _EWL_IMP_EXP_C int64_t _EWL_MATH_CDECL _EWL_CANT_THROW llrint(f64_t x) {
 /* domain or range error may occur */

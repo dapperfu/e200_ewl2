@@ -11,8 +11,8 @@
 
 #include <ansi_parms.h>
 
-#include <critical_regions.h>
 #include <ewl_misra_types.h>
+#include <critical_regions.h>
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>

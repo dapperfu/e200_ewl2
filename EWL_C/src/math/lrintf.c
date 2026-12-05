@@ -11,10 +11,10 @@
 
 #if _EWL_FLOATING_POINT && _EWL_USES_SUN_SP_MATH_LIB
 
+#include <math.h>
+#include <limits.h>
 #include <errno.h>
 #include <fenv.h>
-#include <limits.h>
-#include <math.h>
 
 _EWL_IMP_EXP_C int32_t _EWL_MATH_CDECL lrintf(f32_t num) {
   int32_t result = 0;

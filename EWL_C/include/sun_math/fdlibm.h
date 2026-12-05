@@ -26,9 +26,9 @@
 #include <ewl_misra_types.h>
 
 #ifdef __STDC__
-#include <errno.h>
 #include <float.h>
 #include <math.h>
+#include <errno.h>
 #endif
 
 #ifdef __STDC__

@@ -9,8 +9,8 @@
 #define _EWL_CONSOLE_IO_H
 
 #include <ansi_parms.h>
-#include <file_struc.h>
 #include <stdio.h>
+#include <file_struc.h>
 
 _EWL_BEGIN_EXTERN_C
 

@@ -17,13 +17,13 @@
 
 #include <ctype.h>
 #include <errno.h>
-#include <ewl_misra_types.h>
 #include <limits.h>
+#include <ewl_misra_types.h>
 MISRA_EXCEPTION_RULE_20_9()
-#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <inttypes.h>
 
 uint32_t _EWL_CDECL __strtoul(int_t base, int_t max_width,
                               int_t(_EWL_CDECL *ReadProc)(void *a, int_t b,

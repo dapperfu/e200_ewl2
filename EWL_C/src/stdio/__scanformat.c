@@ -42,8 +42,8 @@
 #define _EWL_LONGLONG_PRINTF_SCANF 0
 #endif
 
-#include <critical_regions.h>
 #include <strtoul_api.h>
+#include <critical_regions.h>
 
 #include <ewl_misra_types.h>
 MISRA_ALLOW_POINTER_CASTS()

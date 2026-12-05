@@ -16,10 +16,10 @@
 
 #if !defined(_AEABI_PORTABILITY_LEVEL) || (_AEABI_PORTABILITY_LEVEL == 0)
 
-#include <ctype.h>
-#include <limits.h>
 #include <stdlib.h>
+#include <ctype.h>
 #include <string.h>
+#include <limits.h>
 
 #if !_EWL_C_LOCALE_ONLY
 #if _EWL_OS_DISK_FILE_SUPPORT

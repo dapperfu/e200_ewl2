@@ -26,16 +26,16 @@
 
 #include <ansi_parms.h>
 
-#include <ansi_files.h>
-#include <buffer_io.h>
-#include <critical_regions.h>
-#include <ctype.h>
 #include <errno.h>
-#include <file_io.h>
-#include <misc_io.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <ctype.h>
 #include <string.h>
+#include <ansi_files.h>
+#include <buffer_io.h>
+#include <file_io.h>
+#include <misc_io.h>
+#include <critical_regions.h>
 
 #include <ewl_misra_types.h>
 

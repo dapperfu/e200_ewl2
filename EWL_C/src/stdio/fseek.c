@@ -15,10 +15,10 @@
 
 #include <ansi_parms.h>
 
+#include <errno.h>
 #include <ansi_files.h>
 #include <buffer_io.h>
 #include <critical_regions.h>
-#include <errno.h>
 
 #include <ewl_misra_types.h>
 

@@ -22,9 +22,9 @@
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdint.h>
-#include <stdio_api.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio_api.h>
 
 #if _EWL_WIDE_CHAR
 #include <wchar.h>

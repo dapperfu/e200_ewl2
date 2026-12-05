@@ -14,9 +14,9 @@
 
 #include <ansi_parms.h>
 
+#include <stdlib.h>
 #include <char_io.h>
 #include <critical_regions.h>
-#include <stdlib.h>
 
 #include <ewl_misra_types.h>
 

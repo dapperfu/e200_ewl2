@@ -24,12 +24,12 @@
 
 #include <ewl_misra_types.h>
 MISRA_EXCEPTION_RULE_20_9()
-#include <ansi_files.h>
-#include <critical_regions.h>
-#include <limits.h>
 #include <stdio.h>
+#include <limits.h>
 #include <stdlib.h>
+#include <ansi_files.h>
 #include <wchar.h>
+#include <critical_regions.h>
 
 /*
         This function writes the wide haracter c

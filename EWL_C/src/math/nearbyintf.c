@@ -11,8 +11,8 @@
 
 #if _EWL_FLOATING_POINT && _EWL_USES_SUN_SP_MATH_LIB
 
-#include <fenv.h>
 #include <math.h>
+#include <fenv.h>
 
 _EWL_IMP_EXP_C f32_t _EWL_MATH_CDECL nearbyintf(f32_t num) {
   f32_t result = 0.0;

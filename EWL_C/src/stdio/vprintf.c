@@ -19,9 +19,9 @@ _MISRA_EXCEPTION_RULE_19_6()
 _MISRA_RESTORE()
 #define __STDC_WANT_LIB_EXT1__ 1
 
+#include <ewl_misra_types.h>
 #include <critical_regions.h>
 #include <ctype.h>
-#include <ewl_misra_types.h>
 #include <limits.h>
 #include <stdarg.h>
 #include <stddef.h>

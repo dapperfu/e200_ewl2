@@ -9,11 +9,11 @@
 
 #if _EWL_PTHREADS && _EWL_LOCALDATA_AVAILABLE
 
+#include <stdlib.h>
+#include <locale.h>
 #include <critical_regions.h>
 #include <ewl_thread_local_data.h>
 #include <lconv.h>
-#include <locale.h>
-#include <stdlib.h>
 #include <string.h>
 
 static pthread_key_t _ewl_local_data_key = 0;

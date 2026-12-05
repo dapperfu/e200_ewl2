@@ -17,8 +17,8 @@
 #ifndef _HASH_MAP_H
 #define _HASH_MAP_H
 
-#include <hash_fun.h>
 #include <hash_map>
+#include <hash_fun.h>
 
 #ifndef _EWL_NO_CPP_NAMESPACE
 using CodeWarrior::hash_map;

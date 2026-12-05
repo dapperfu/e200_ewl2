@@ -16,13 +16,13 @@
 
 #include <ctype.h>
 #include <errno.h>
-#include <ewl_misra_types.h>
 #include <limits.h>
+#include <ewl_misra_types.h>
 MISRA_EXCEPTION_RULE_20_9()
-#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <inttypes.h>
 #include <strtoul_api.h>
 
 uint32_t _EWL_CDECL strtoul(const char_t *_EWL_RESTRICT str,

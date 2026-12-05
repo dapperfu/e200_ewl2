@@ -28,18 +28,18 @@ _MISRA_EXCEPTION_RULE_19_6()
 _MISRA_RESTORE()
 #define __STDC_WANT_LIB_EXT1__ 1
 
-#include <console_io.h>
-#include <critical_regions.h>
-#include <ctype.h>
 #include <ewl_misra_types.h>
+#include <ctype.h>
 #include <limits.h>
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+#include <wchar.h>
 #include <strtold_api.h>
 #include <strtoul_api.h>
-#include <wchar.h>
+#include <critical_regions.h>
+#include <console_io.h>
 
 extern int_t __sformatter(int_t(_EWL_CDECL *ReadProc)(void *a, int_t b,
                                                       int_t c),

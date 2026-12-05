@@ -16,8 +16,8 @@
 #ifndef __ansi_prefix_PPCEABI_stub_c__
 #define __ansi_prefix_PPCEABI_stub_c__
 
-#include "ansi_prefix.PPCEABI.stub.h"
 #include "prefix.compressed.h"
+#include "ansi_prefix.PPCEABI.stub.h"
 
 #endif /* __ansi_prefix_PPCEABI_stub_c__ */
 

@@ -20,8 +20,8 @@
 #include <extras/sys/stat.h>
 
 #include <ansi_files.h>
-#include <file_io.h>
 #include <time_api.h>
+#include <file_io.h>
 
 #if !_EWL_C_TINY_IO
 

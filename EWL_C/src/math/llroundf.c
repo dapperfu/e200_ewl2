@@ -11,9 +11,9 @@
 
 #if _EWL_FLOATING_POINT && _EWL_USES_SUN_SP_MATH_LIB && _EWL_LONGLONG
 
-#include <errno.h>
-#include <limits.h>
 #include <math.h>
+#include <limits.h>
+#include <errno.h>
 
 _EWL_IMP_EXP_C int64_t _EWL_MATH_CDECL llroundf(f32_t num) {
   int64_t result = 0LL;

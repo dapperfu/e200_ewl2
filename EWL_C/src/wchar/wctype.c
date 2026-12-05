@@ -19,9 +19,9 @@
 #include <ewl_misra_types.h>
 MISRA_EXCEPTION_RULE_20_9()
 #include <stdio.h>
-#include <string.h>
-#include <wchar.h>
 #include <wctype.h>
+#include <wchar.h>
+#include <string.h>
 
 #define wblnk __ewl_wblank
 #define wcntl __ewl_wcntrl

@@ -13,8 +13,8 @@
 
 #include <ansi_parms.h>
 
-#include <critical_regions.h>
 #include <file_io.h>
+#include <critical_regions.h>
 
 #include <ewl_misra_types.h>
 

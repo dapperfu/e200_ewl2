@@ -17,10 +17,10 @@
 
 #include <ansi_parms.h>
 
-#include <buffer_io.h>
-#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stddef.h>
+#include <buffer_io.h>
 
 #include <ewl_misra_types.h>
 

@@ -7,9 +7,9 @@
  *	__start.c	-	entry-point for e200 programs
  *
  */
-#include <Runtime_configuration.h>
-#include <stdlib.h>
 #include <string.h>
+#include <stdlib.h>
+#include <Runtime_configuration.h>
 
 _EWL_BEGIN_EXTERN_C
 

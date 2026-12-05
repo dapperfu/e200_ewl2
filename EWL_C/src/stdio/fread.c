@@ -21,8 +21,8 @@
 #include <wchar.h>
 #endif
 
-#include <ewl_misra_types.h>
 #include <string.h>
+#include <ewl_misra_types.h>
 
 #ifndef _EWL_BUFFERED_IO
 #if !_EWL_OS_DISK_FILE_SUPPORT &&                                              \

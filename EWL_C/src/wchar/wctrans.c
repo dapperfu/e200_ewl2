@@ -19,8 +19,8 @@
 #if _EWL_WIDE_CHAR
 #if _EWL_C99
 
-#include <string.h>
 #include <wctrans.h>
+#include <string.h>
 #include <wctype.h>
 
 #include <ewl_misra_types.h>

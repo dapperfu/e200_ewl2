@@ -14,11 +14,11 @@
 
 #include <ansi_parms.h>
 
-#include <ansi_files.h>
-#include <critical_regions.h>
-#include <errno.h>
-#include <file_io.h>
 #include <stdlib.h>
+#include <ansi_files.h>
+#include <file_io.h>
+#include <errno.h>
+#include <critical_regions.h>
 
 #include <ewl_misra_types.h>
 
