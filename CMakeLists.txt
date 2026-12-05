@@ -2,7 +2,7 @@
 #
 # One configured build tree produces the libraries for ONE variant, selected
 # by EWL_CPU and EWL_FLOAT. Use the presets in CMakePresets.json (one per
-# variant) or the llvm targets of the top-level makefile to build them all.
+# variant) or the llvm targets of the top-level Makefile to build them all.
 #
 #   cmake --preset e200z4-fp-spe
 #   cmake --build --preset e200z4-fp-spe
