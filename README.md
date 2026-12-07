@@ -44,6 +44,13 @@ cmake --build --preset e200z4-fp-spe
 Archives are written to `lib_llvm/<core>/<float dir>/`, mirroring the layout
 of `lib/`. The GCC archives under `lib/` are never touched.
 
+The toolchain builds EWL for each of its own runtime variants instead, with
+`-DEWL_TARGET_FLAGS=<options of the variant>` (semicolon separated). Those
+options replace the ones `EWL_CPU` and `EWL_FLOAT` select, `__PPC_VLE__` is
+defined when they select VLE, and the archives go to `EWL_LIB_OUT` itself.
+The library build ignores the default configuration file of an installed
+toolchain (`--no-default-config`), which sets up applications, not EWL.
+
 | Core | Float modes |
 |---|---|
 | e200z1 | soft |

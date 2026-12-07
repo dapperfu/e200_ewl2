@@ -10,6 +10,10 @@
 # Archives are written to ${EWL_LIB_OUT}/<cpu>/<float dir>/, mirroring the
 # layout of the GCC-built archives under lib/ (which are never touched).
 #
+# The toolchain builds EWL for each of its runtime variants instead: it passes
+# the target options of the variant in EWL_TARGET_FLAGS, and the archives go
+# to ${EWL_LIB_OUT} itself.
+#
 # The source lists and flags follow EWL_C/EWL_C.GCC.mak,
 # EWL_C++/EWL_C++.GCC.mak, EWL_Runtime/EWL_Runtime.GCC.mak and their
 # config.PA-GCC.mak files. Differences from the GCC build are marked "LLVM:".
@@ -37,6 +41,8 @@ set_property(CACHE EWL_FLOAT PROPERTY STRINGS soft fp spe fp_spe)
 
 set(EWL_LIB_OUT "${CMAKE_SOURCE_DIR}/lib_llvm" CACHE PATH
     "Root directory for the built archives")
+set(EWL_TARGET_FLAGS "" CACHE STRING
+    "Target options of one toolchain runtime variant (semicolon separated). When set, they replace the options EWL_CPU and EWL_FLOAT select, and the archives go to EWL_LIB_OUT itself.")
 set(EWL_OPT_FLAGS "-Os;-g" CACHE STRING
     "Optimization and debug flags (semicolon separated)")
 set(EWL_DEBUG_PREFIX "S32DS/e200_ewl2" CACHE STRING
@@ -45,50 +51,71 @@ option(EWL_WERROR
        "Compile with -Wall -Wextra -Werror (the vendor sources are not warning clean)"
        OFF)
 
-# LLVM: this clang has no e200z0 or e200z2, which the GCC build also targets.
-set(_ewl_cpus e200z1 e200z3 e200z4 e200z4251n3 e200z6 e200z7)
-if(NOT EWL_CPU IN_LIST _ewl_cpus)
-  message(FATAL_ERROR "EWL_CPU='${EWL_CPU}' is not one of: ${_ewl_cpus}")
-endif()
-
-# Float modes each core can run. e200z1 has no SPE or EFPU; e200z4251n3 has
-# the scalar single-precision EFPU but no SPE.
-set(_ewl_float_e200z1      soft)
-set(_ewl_float_e200z3      soft fp spe fp_spe)
-set(_ewl_float_e200z4      soft fp spe fp_spe)
-set(_ewl_float_e200z4251n3 soft fp)
-set(_ewl_float_e200z6      soft fp spe fp_spe)
-set(_ewl_float_e200z7      soft fp spe fp_spe)
-if(NOT EWL_FLOAT IN_LIST _ewl_float_${EWL_CPU})
-  message(FATAL_ERROR
-    "EWL_FLOAT='${EWL_FLOAT}' is not available for ${EWL_CPU}; "
-    "choose one of: ${_ewl_float_${EWL_CPU}}")
-endif()
-
-# LLVM: mapping of the GCC float options, which this clang does not accept
-# (-mabi=spe, -mfpu=sp_full, -mfloat-gprs=single):
-#   GCC -mno-spe -msoft-float                        -> soft
-#   GCC -mno-spe -mfpu=sp_full -mfloat-gprs=single   -> fp
-#   GCC -mspe -mabi=spe -msoft-float                 -> spe
-#   GCC -mspe -mabi=spe -mfpu=sp_full ...=single     -> fp_spe
-if(EWL_FLOAT STREQUAL "soft")
-  set(_ewl_float_flags -mno-spe -msoft-float)
-  set(_ewl_float_dir "")
-elseif(EWL_FLOAT STREQUAL "fp")
-  # SHELL: keeps CMake from de-duplicating the repeated -Xclang.
-  set(_ewl_float_flags "SHELL:-Xclang -target-feature -Xclang +efp-scalar-only")
-  set(_ewl_float_dir "fp")
-elseif(EWL_FLOAT STREQUAL "spe")
-  set(_ewl_float_flags -mspe -msoft-float)
-  set(_ewl_float_dir "spe")
+if(EWL_TARGET_FLAGS)
+  # A runtime variant of the toolchain, built with that variant's options.
+  # LLVM: __PPC_VLE__ selects the VLE forms of the inline assembly, as
+  # BASIC_VLE_CFLAGS does; a Book E variant (BASIC_BOOKE_CFLAGS) leaves it
+  # undefined. The compiler reports which of the two the options select.
+  include(CheckSymbolExists)
+  set(_ewl_target_flags ${EWL_TARGET_FLAGS})
+  string(REPLACE ";" " " CMAKE_REQUIRED_FLAGS "${EWL_TARGET_FLAGS}")
+  unset(EWL_TARGET_VLE CACHE)
+  check_symbol_exists(__VLE__ "" EWL_TARGET_VLE)
+  unset(CMAKE_REQUIRED_FLAGS)
+  if(EWL_TARGET_VLE)
+    list(APPEND _ewl_target_flags -D__PPC_VLE__=1)
+  endif()
+  set(_ewl_out "${EWL_LIB_OUT}")
 else()
-  set(_ewl_float_flags -mspe)
-  set(_ewl_float_dir "fp/spe")
-endif()
+  # LLVM: this clang has no e200z0 or e200z2, which the GCC build also
+  # targets.
+  set(_ewl_cpus e200z1 e200z3 e200z4 e200z4251n3 e200z6 e200z7)
+  if(NOT EWL_CPU IN_LIST _ewl_cpus)
+    message(FATAL_ERROR "EWL_CPU='${EWL_CPU}' is not one of: ${_ewl_cpus}")
+  endif()
 
-set(_ewl_out "${EWL_LIB_OUT}/${EWL_CPU}")
-if(_ewl_float_dir)
-  string(APPEND _ewl_out "/${_ewl_float_dir}")
+  # Float modes each core can run. e200z1 has no SPE or EFPU; e200z4251n3 has
+  # the scalar single-precision EFPU but no SPE.
+  set(_ewl_float_e200z1      soft)
+  set(_ewl_float_e200z3      soft fp spe fp_spe)
+  set(_ewl_float_e200z4      soft fp spe fp_spe)
+  set(_ewl_float_e200z4251n3 soft fp)
+  set(_ewl_float_e200z6      soft fp spe fp_spe)
+  set(_ewl_float_e200z7      soft fp spe fp_spe)
+  if(NOT EWL_FLOAT IN_LIST _ewl_float_${EWL_CPU})
+    message(FATAL_ERROR
+      "EWL_FLOAT='${EWL_FLOAT}' is not available for ${EWL_CPU}; "
+      "choose one of: ${_ewl_float_${EWL_CPU}}")
+  endif()
+
+  # LLVM: mapping of the GCC float options, which this clang does not accept
+  # (-mabi=spe, -mfpu=sp_full, -mfloat-gprs=single):
+  #   GCC -mno-spe -msoft-float                        -> soft
+  #   GCC -mno-spe -mfpu=sp_full -mfloat-gprs=single   -> fp
+  #   GCC -mspe -mabi=spe -msoft-float                 -> spe
+  #   GCC -mspe -mabi=spe -mfpu=sp_full ...=single     -> fp_spe
+  if(EWL_FLOAT STREQUAL "soft")
+    set(_ewl_float_flags -mno-spe -msoft-float)
+    set(_ewl_float_dir "")
+  elseif(EWL_FLOAT STREQUAL "fp")
+    # SHELL: keeps CMake from de-duplicating the repeated -Xclang.
+    set(_ewl_float_flags
+        "SHELL:-Xclang -target-feature -Xclang +efp-scalar-only")
+    set(_ewl_float_dir "fp")
+  elseif(EWL_FLOAT STREQUAL "spe")
+    set(_ewl_float_flags -mspe -msoft-float)
+    set(_ewl_float_dir "spe")
+  else()
+    set(_ewl_float_flags -mspe)
+    set(_ewl_float_dir "fp/spe")
+  endif()
+
+  set(_ewl_target_flags
+      -mcpu=${EWL_CPU} -mvle ${_ewl_float_flags} -D__PPC_VLE__=1)
+  set(_ewl_out "${EWL_LIB_OUT}/${EWL_CPU}")
+  if(_ewl_float_dir)
+    string(APPEND _ewl_out "/${_ewl_float_dir}")
+  endif()
 endif()
 
 # ---------------------------------------------------------------------------
@@ -100,13 +127,10 @@ set(CMAKE_C_FLAGS_INIT "")
 set(CMAKE_BUILD_TYPE "" CACHE STRING "Unused; see EWL_OPT_FLAGS" FORCE)
 
 add_compile_options(
-  -mcpu=${EWL_CPU}
-  -mvle
-  ${_ewl_float_flags}
+  ${_ewl_target_flags}
   -funsigned-char
   -mregnames
   -D__PPC_EABI__=1
-  -D__PPC_VLE__=1
   ${EWL_OPT_FLAGS}
   -ffunction-sections
   -fdata-sections
@@ -119,6 +143,10 @@ add_compile_options(
   # LLVM: the toolchain has compiler-rt builtins for a subset of variants
   # only. That matters when linking an application, not for archives.
   -Wno-missing-multilib
+  # LLVM: an installed toolchain's default configuration file sets up
+  # applications for its own copy of EWL. The library sets up its own headers
+  # and prefix files.
+  --no-default-config
 )
 
 if(EWL_WERROR)
@@ -276,6 +304,10 @@ ewl_library(ewl_cxx c++
 
 # ---------------------------------------------------------------------------
 
-message(STATUS "EWL variant: ${EWL_CPU} / ${EWL_FLOAT} -> ${_ewl_out}")
+if(EWL_TARGET_FLAGS)
+  message(STATUS "EWL variant: ${EWL_TARGET_FLAGS} -> ${_ewl_out}")
+else()
+  message(STATUS "EWL variant: ${EWL_CPU} / ${EWL_FLOAT} -> ${_ewl_out}")
+endif()
 message(STATUS
   "libsupc++.a is not rebuilt: its sources (GNU libsupc++) are not in this tree.")
