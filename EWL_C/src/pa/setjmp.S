@@ -121,7 +121,14 @@ longjmp:
 
 	se_mr	3,4
 	se_cmpi	3,0
-	se_bne	lab_end
+	/*
+	 * se_bc branches when CR0[EQ] matches BO. BO 0 and BI 2 branch when the
+	 * equal bit is clear, which is the VLE form of branch-if-not-equal.
+	 *
+	 * [Req: SRS229]
+	 * [Reference: e200_references/instructions/Variable-Length Encoding Programming Environments Manual [VLEPEM].pdf, p. 3-13]
+	 */
+	se_bc	0, 2, lab_end
 	se_li	3,1
 lab_end:
 	se_blr
