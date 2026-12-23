@@ -21,17 +21,23 @@ endif()
 set(EWL_LLVM_ROOT "${EWL_LLVM_ROOT}" CACHE PATH
     "Root of the NXP PowerPC VLE LLVM toolchain")
 
-if(NOT EXISTS "${EWL_LLVM_ROOT}/bin/clang")
+# A Windows-hosted toolchain names its tools with .exe.
+set(_ewl_x "")
+if(EXISTS "${EWL_LLVM_ROOT}/bin/clang.exe")
+  set(_ewl_x ".exe")
+endif()
+
+if(NOT EXISTS "${EWL_LLVM_ROOT}/bin/clang${_ewl_x}")
   message(FATAL_ERROR
     "No clang found under EWL_LLVM_ROOT='${EWL_LLVM_ROOT}'. "
     "Set -DEWL_LLVM_ROOT=<dir> or the POWERPC_VLE_LLVM environment variable.")
 endif()
 
-set(CMAKE_C_COMPILER   "${EWL_LLVM_ROOT}/bin/clang")
-set(CMAKE_CXX_COMPILER "${EWL_LLVM_ROOT}/bin/clang++")
-set(CMAKE_ASM_COMPILER "${EWL_LLVM_ROOT}/bin/clang")
-set(CMAKE_AR           "${EWL_LLVM_ROOT}/bin/llvm-ar"     CACHE FILEPATH "Archiver")
-set(CMAKE_RANLIB       "${EWL_LLVM_ROOT}/bin/llvm-ranlib" CACHE FILEPATH "Ranlib")
+set(CMAKE_C_COMPILER   "${EWL_LLVM_ROOT}/bin/clang${_ewl_x}")
+set(CMAKE_CXX_COMPILER "${EWL_LLVM_ROOT}/bin/clang++${_ewl_x}")
+set(CMAKE_ASM_COMPILER "${EWL_LLVM_ROOT}/bin/clang${_ewl_x}")
+set(CMAKE_AR           "${EWL_LLVM_ROOT}/bin/llvm-ar${_ewl_x}"     CACHE FILEPATH "Archiver")
+set(CMAKE_RANLIB       "${EWL_LLVM_ROOT}/bin/llvm-ranlib${_ewl_x}" CACHE FILEPATH "Ranlib")
 
 # The toolchain ships no C library (EWL is the C library), so compiler checks
 # must not try to link an executable.
